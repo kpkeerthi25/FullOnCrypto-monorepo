@@ -1,0 +1,9 @@
+[submodule "fulloncrypto-contract"]
+	path = fulloncrypto-contract
+	url = https://github.com/kpkeerthi25/fulloncrypto-contract.git
+[submodule "fulloncrypto-nodejs"]
+	path = fulloncrypto-nodejs
+	url = https://github.com/kpkeerthi25/fulloncrypto-nodejs.git
+[submodule "fulloncrypto-web"]
+	path = fulloncrypto-web
+	url = https://github.com/kpkeerthi25/fulloncrypto-web.git

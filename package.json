@@ -1,0 +1,77 @@
+{
+  "name": "fulloncrypto-monorepo",
+  "version": "1.0.0",
+  "description": "FullOnCrypto - A comprehensive crypto payment platform bridging UPI and Base blockchain",
+  "private": true,
+  "workspaces": [
+    "fulloncrypto-web",
+    "fulloncrypto-nodejs",
+    "fulloncrypto-contract"
+  ],
+  "scripts": {
+    "install-all": "npm install && npm run install:web && npm run install:api && npm run install:contracts",
+    "install:web": "cd fulloncrypto-web && npm install",
+    "install:api": "cd fulloncrypto-nodejs && npm install",
+    "install:contracts": "cd fulloncrypto-contract && npm install",
+    
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:contracts\"",
+    "dev:web": "cd fulloncrypto-web && npm start",
+    "dev:api": "cd fulloncrypto-nodejs && npm run dev",
+    "dev:contracts": "cd fulloncrypto-contract && npx hardhat node",
+    
+    "build": "npm run build:contracts && npm run build:api && npm run build:web",
+    "build:web": "cd fulloncrypto-web && npm run build",
+    "build:api": "echo 'No build step needed for Node.js API'",
+    "build:contracts": "cd fulloncrypto-contract && npx hardhat compile",
+    
+    "test": "npm run test:contracts && npm run test:api && npm run test:web",
+    "test:web": "cd fulloncrypto-web && npm test -- --watchAll=false",
+    "test:api": "cd fulloncrypto-nodejs && npm test",
+    "test:contracts": "cd fulloncrypto-contract && npx hardhat test",
+    
+    "deploy:web": "cd fulloncrypto-web && vercel --prod",
+    "deploy:api": "cd fulloncrypto-nodejs && vercel --prod",
+    "deploy:contracts:sepolia": "cd fulloncrypto-contract && npm run deploy:base-sepolia",
+    "deploy:contracts:mainnet": "cd fulloncrypto-contract && npm run deploy:base",
+    
+    "clean": "npm run clean:web && npm run clean:api && npm run clean:contracts",
+    "clean:web": "cd fulloncrypto-web && rm -rf build node_modules",
+    "clean:api": "cd fulloncrypto-nodejs && rm -rf node_modules",
+    "clean:contracts": "cd fulloncrypto-contract && npx hardhat clean && rm -rf node_modules",
+    
+    "lint": "npm run lint:web && npm run lint:api",
+    "lint:web": "cd fulloncrypto-web && npm run lint || echo 'Lint script not found in web package'",
+    "lint:api": "cd fulloncrypto-nodejs && npm run lint || echo 'Lint script not found in api package'",
+    
+    "start": "npm run dev",
+    "postinstall": "echo 'Monorepo setup complete! Run npm run dev to start all services.'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "crypto",
+    "payment",
+    "upi",
+    "base",
+    "blockchain",
+    "escrow",
+    "react",
+    "nodejs",
+    "solidity"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/fulloncrypto.git"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-username/fulloncrypto/issues"
+  },
+  "homepage": "https://github.com/your-username/fulloncrypto#readme",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
